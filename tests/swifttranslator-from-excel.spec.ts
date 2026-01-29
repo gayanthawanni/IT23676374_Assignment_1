@@ -182,7 +182,8 @@ test.describe("SwiftTranslator - run all test cases from Excel", () => {
     const outDir = path.join(process.cwd(), "test-results");
     if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 
-    const outFile = path.join(outDir, "it23676374_Assignment1_Test_Cases_EXECUTED.xlsx");
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+    const outFile = path.join(outDir, `it23676374_Assignment1_Test_Cases_EXECUTED_${stamp}.xlsx`);
     await workbook.xlsx.writeFile(outFile);
 
     // Basic check
